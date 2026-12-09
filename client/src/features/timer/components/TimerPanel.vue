@@ -141,7 +141,9 @@ useSpaceKey(primaryAction);
       {{ feedback.text }}
     </p>
     <p v-if="status === 'finished' && !auth.isAuthenticated" class="panel__feedback" role="status">
-      <RouterLink :to="{ name: 'login', query: { redirect: '/tiempos' } }">Inicia sesión</RouterLink>
+      <RouterLink :to="{ name: 'login', query: { redirect: '/tiempos' } }"
+        >Inicia sesión</RouterLink
+      >
       para guardar tus tiempos y ver tus estadísticas.
     </p>
   </GlassCard>

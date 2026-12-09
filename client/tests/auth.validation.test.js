@@ -27,7 +27,10 @@ test('apodo: misma regla que el servidor (3-20, letras, números y _)', () => {
 
 test('registro: contraseñas distintas, débiles y términos sin aceptar', () => {
   assert.ok(validateRegister({ ...valid, confirmPassword: 'otra' }).confirmPassword);
-  assert.ok(validateRegister({ ...valid, password: 'solo letras', confirmPassword: 'solo letras' }).password);
+  assert.ok(
+    validateRegister({ ...valid, password: 'solo letras', confirmPassword: 'solo letras' })
+      .password,
+  );
   assert.ok(validateRegister({ ...valid, terms: false }).terms);
 });
 

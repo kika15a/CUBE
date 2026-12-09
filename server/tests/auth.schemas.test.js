@@ -2,7 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loginSchema, registerSchema } from '../src/validators/auth.schemas.js';
 
-const valid = { nombre: '  Ana  ', apodo: ' ana_cuber ', email: ' ANA@Mail.COM ', password: 'Cubo1234' };
+const valid = {
+  nombre: '  Ana  ',
+  apodo: ' ana_cuber ',
+  email: ' ANA@Mail.COM ',
+  password: 'Cubo1234',
+};
 
 test('registro: sanea nombre y email (trim + minúsculas)', () => {
   const r = registerSchema.parse(valid);
@@ -33,6 +38,7 @@ test('registro: el apodo se sanea y solo admite letras, números y guion bajo', 
 });
 
 test('registro: el apodo es obligatorio', () => {
-  const { apodo: _omit, ...sinApodo } = valid;
+  const sinApodo = { ...valid };
+  delete sinApodo.apodo;
   assert.equal(registerSchema.safeParse(sinApodo).success, false);
 });

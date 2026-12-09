@@ -5,7 +5,9 @@
   "description": "API y servidor de CubeCenter (Express, arquitectura por capas)",
   "type": "module",
   "main": "src/server.js",
-  "engines": { "node": ">=20.6" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon --watch src src/server.js",
@@ -13,6 +15,7 @@
     "test": "node --test",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "audit:deps": "npm audit --omit=dev"
   },
   "dependencies": {

@@ -23,7 +23,12 @@ test('ao5/ao12 devuelven null si no hay suficientes intentos', () => {
 
 test('computeStats con lista vacía y con datos', () => {
   assert.deepEqual(computeStats([]), {
-    count: 0, best: null, worst: null, mean: null, ao5: null, ao12: null,
+    count: 0,
+    best: null,
+    worst: null,
+    mean: null,
+    ao5: null,
+    ao12: null,
   });
   const s = computeStats([3000, 1000, 2000]);
   assert.equal(s.count, 3);

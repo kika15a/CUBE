@@ -19,12 +19,26 @@ export const CUBE_TYPES = Object.freeze([
   {
     id: '3x3',
     grid: 3,
-    faces: { front: 'red', back: 'orange', top: 'white', bottom: 'yellow', left: 'green', right: 'blue' },
+    faces: {
+      front: 'red',
+      back: 'orange',
+      top: 'white',
+      bottom: 'yellow',
+      left: 'green',
+      right: 'blue',
+    },
   },
   {
     id: '4x4',
     grid: 4,
-    faces: { front: 'yellow', back: 'white', top: 'red', bottom: 'orange', left: 'blue', right: 'green' },
+    faces: {
+      front: 'yellow',
+      back: 'white',
+      top: 'red',
+      bottom: 'orange',
+      left: 'blue',
+      right: 'green',
+    },
   },
 ]);
 

@@ -10,8 +10,8 @@ import { CUBES, FEATURES } from '@/features/home/homeContent';
   <div class="home">
     <PageHeader class="hero" title="CUBE CENTER" size="lg" glow>
       <p class="hero__text">
-        Descubre formas de solucionar el cubo Rubik, atrévete a armar los distintos cubos y
-        registra tus tiempos.
+        Descubre formas de solucionar el cubo Rubik, atrévete a armar los distintos cubos y registra
+        tus tiempos.
       </p>
     </PageHeader>
 

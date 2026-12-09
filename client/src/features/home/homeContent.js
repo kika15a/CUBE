@@ -3,9 +3,12 @@ import { faDiagramProject, faStopwatch, faUsers } from '@fortawesome/free-solid-
 import { CUBE_TYPES } from '@/config/cubeTypes';
 
 const DESCRIPTIONS = {
-  '2x2': 'El cubo 2x2 es perfecto para principiantes. Aunque parece simple, requiere estrategias únicas para resolverlo.',
-  '3x3': 'El clásico cubo de Rubik 3x3, el rompecabezas más famoso del mundo. Perfecto para todos los niveles.',
-  '4x4': 'Para los que buscan un desafío mayor. El cubo 4x4 introduce nuevas complejidades con sus centros y aristas.',
+  '2x2':
+    'El cubo 2x2 es perfecto para principiantes. Aunque parece simple, requiere estrategias únicas para resolverlo.',
+  '3x3':
+    'El clásico cubo de Rubik 3x3, el rompecabezas más famoso del mundo. Perfecto para todos los niveles.',
+  '4x4':
+    'Para los que buscan un desafío mayor. El cubo 4x4 introduce nuevas complejidades con sus centros y aristas.',
 };
 
 /** Contenido de la página de inicio como datos (los colores salen de config/cubeTypes). */

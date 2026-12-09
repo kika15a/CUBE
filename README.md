@@ -45,7 +45,7 @@ cubecenter/                      # un solo repositorio
 
 ## Arranque rápido
 
-Requiere Node.js >= 20.6. Se usan **dos terminales** (backend y frontend).
+Requiere Node.js >= 22 (hay un `.nvmrc`; Node 18 y 20 ya no tienen soporte). Se usan **dos terminales** (backend y frontend).
 
 ```bash
 # Terminal 1 — Backend (API en http://localhost:3000)
@@ -114,6 +114,27 @@ El `userId` de cada tiempo sale **siempre de la sesión**, nunca del cuerpo de l
 | **Integridad** | Validación y saneamiento con Zod (`.strict()` contra mass assignment), regeneración de sesión al iniciar (anti session fixation), verificación de `Origin` (CSRF), escritura atómica y serializada del almacenamiento, IDs UUID |
 | **Disponibilidad** | Rate limiting global y estricto en login/registro, límite de 10 KB al body, apagado ordenado, `/api/health`, sin caché en la API |
 
+## Calidad y CI
+
+GitHub Actions (`.github/workflows/ci.yml`) corre en cada *push* a `main` y en cada *pull request*, con Node 22 y 24:
+
+| Trabajo | Pasos |
+|---|---|
+| Servidor | `npm ci` → lint → `format:check` → tests |
+| Cliente | `npm ci` → lint → `format:check` → tests → `build` |
+| Auditoría | `npm audit` de dependencias de producción (informativo, no bloquea) |
+
+Para ejecutar **lo mismo que el CI** antes de subir cambios, desde la raíz:
+
+```bash
+npm run install:all   # una sola vez
+npm run check         # lint + formato + tests + build
+npm run format        # si format:check falla: arregla el formato automáticamente
+```
+
+> El CI usa `npm ci`, que exige `package-lock.json`: **súbelo al repositorio** en `client/` y `server/`.
+> Dependabot (`.github/dependabot.yml`) abre PR semanales con actualizaciones de dependencias.
+
 ## Convenciones
 
 - Commits: [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`).
@@ -129,5 +150,10 @@ El `userId` de cada tiempo sale **siempre de la sesión**, nunca del cuerpo de l
    - ✅ 2.3 Inicio con cubos 3D, login y registro conectados a la API
    - ✅ 2.4 Cronómetro con tiempos guardados por usuario, estadísticas y tutoriales
    - ✅ 2.5 Librería de componentes (`components/ui/` + galería `/componentes`), tokens de diseño y retiro de `client/legacy`
-3. **Fase 3** — Accesibilidad en detalle, pruebas de componentes (Vitest) y quitar `unsafe-inline` de la CSP.
-4. **Fase 4** — Base de datos real, CI con GitHub Actions, Docker, despliegue.
+3. **Fase 3** — Backend completo e infraestructura.
+   - ✅ 3.0 CI con GitHub Actions, Dependabot, lockfiles, scripts de verificación en la raíz y Node >= 22
+   - 3.1 Base de datos real (los repositorios ya están aislados: los servicios no cambian)
+   - 3.2 Sesiones persistentes y pruebas de integración HTTP
+   - 3.3 Docker / Docker Compose
+   - 3.4 Despliegue
+4. **Fase 4** — Pulido del front-end: accesibilidad en detalle, pruebas de componentes (Vitest), quitar `unsafe-inline` de la CSP, paginación y récords personales.

@@ -14,7 +14,11 @@ defineProps({
 
 <template>
   <!-- `id` y otros atributos pasan al elemento raíz (útil para aria-labelledby) -->
-  <component :is="as" class="heading" :class="[`heading--${size}`, { 'heading--divider': divider }]">
+  <component
+    :is="as"
+    class="heading"
+    :class="[`heading--${size}`, { 'heading--divider': divider }]"
+  >
     <FontAwesomeIcon v-if="icon" :icon="icon" fixed-width />
     <span><slot /></span>
   </component>

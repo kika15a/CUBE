@@ -23,18 +23,29 @@ const vueFiles = files.filter((f) => f.endsWith('.vue'));
 const rel = (f) => path.relative(SRC, f);
 
 // Componentes que Vue / Vue Router registran globalmente
-const GLOBAL_COMPONENTS = new Set(['RouterLink', 'RouterView', 'Teleport', 'Transition', 'TransitionGroup', 'KeepAlive', 'Suspense']);
+const GLOBAL_COMPONENTS = new Set([
+  'RouterLink',
+  'RouterView',
+  'Teleport',
+  'Transition',
+  'TransitionGroup',
+  'KeepAlive',
+  'Suspense',
+]);
 
 function importSpecifiers(code) {
   const specs = [];
-  for (const m of code.matchAll(/import\s+(?:[^'";]*?\sfrom\s+)?['"]([^'"]+)['"]/g)) specs.push(m[1]);
+  for (const m of code.matchAll(/import\s+(?:[^'";]*?\sfrom\s+)?['"]([^'"]+)['"]/g))
+    specs.push(m[1]);
   for (const m of code.matchAll(/import\(\s*['"]([^'"]+)['"]\s*\)/g)) specs.push(m[1]);
   return specs;
 }
 
 function resolves(spec, fromFile) {
   if (!spec.startsWith('@/') && !spec.startsWith('.')) return true; // paquete npm
-  const base = spec.startsWith('@/') ? path.join(SRC, spec.slice(2)) : path.resolve(path.dirname(fromFile), spec);
+  const base = spec.startsWith('@/')
+    ? path.join(SRC, spec.slice(2))
+    : path.resolve(path.dirname(fromFile), spec);
   return [base, `${base}.js`, `${base}.vue`, path.join(base, 'index.js')].some(
     (candidate) => existsSync(candidate) && statSync(candidate).isFile(),
   );
@@ -60,10 +71,23 @@ describe('integridad del código del cliente', () => {
     const missing = [];
     for (const file of vueFiles) {
       const { script, template } = split(readFileSync(file, 'utf8'));
-      const imported = new Set([...script.matchAll(/import\s+(?:\{[^}]*\}\s*,?\s*)?(\w+)?[^;]*?from/g)].map((m) => m[1]).filter(Boolean));
-      for (const m of script.matchAll(/import\s*\{([^}]*)\}/g)) m[1].split(',').forEach((n) => imported.add(n.trim().split(/\s+as\s+/).pop()));
+      const imported = new Set(
+        [...script.matchAll(/import\s+(?:\{[^}]*\}\s*,?\s*)?(\w+)?[^;]*?from/g)]
+          .map((m) => m[1])
+          .filter(Boolean),
+      );
+      for (const m of script.matchAll(/import\s*\{([^}]*)\}/g))
+        m[1].split(',').forEach((n) =>
+          imported.add(
+            n
+              .trim()
+              .split(/\s+as\s+/)
+              .pop(),
+          ),
+        );
       for (const [, tag] of template.matchAll(/<([A-Z][A-Za-z0-9]*)[\s/>]/g)) {
-        if (!imported.has(tag) && !GLOBAL_COMPONENTS.has(tag)) missing.push(`${rel(file)} usa <${tag}> sin importarlo`);
+        if (!imported.has(tag) && !GLOBAL_COMPONENTS.has(tag))
+          missing.push(`${rel(file)} usa <${tag}> sin importarlo`);
       }
     }
     assert.deepEqual([...new Set(missing)], []);
@@ -76,7 +100,8 @@ describe('integridad del código del cliente', () => {
       // Se cuenta fuera de las líneas de import: la ruta del archivo también contiene el nombre
       const body = code.replace(/^import .*$/gm, '');
       for (const [, name] of code.matchAll(/^import\s+([A-Z]\w*)\s+from\s+['"][^'"]+\.vue['"]/gm)) {
-        if (!new RegExp(`\\b${name}\\b`).test(body)) unused.push(`${rel(file)} importa ${name} y no lo usa`);
+        if (!new RegExp(`\\b${name}\\b`).test(body))
+          unused.push(`${rel(file)} importa ${name} y no lo usa`);
       }
     }
     assert.deepEqual(unused, []);
@@ -89,7 +114,9 @@ describe('integridad del código del cliente', () => {
 });
 
 describe('librería de componentes (components/ui)', () => {
-  const uiFiles = vueFiles.filter((f) => rel(f).startsWith(path.join('components', 'ui') + path.sep));
+  const uiFiles = vueFiles.filter((f) =>
+    rel(f).startsWith(path.join('components', 'ui') + path.sep),
+  );
 
   test('cada componente de la galería existe en components/ui', () => {
     const gallery = readFileSync(path.join(SRC, 'views', 'ComponentsView.vue'), 'utf8');

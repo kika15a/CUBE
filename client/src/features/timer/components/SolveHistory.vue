@@ -37,7 +37,9 @@ const formatDate = (iso) => dateFormat.format(new Date(iso));
     </header>
 
     <StateMessage v-if="!isAuthenticated">
-      <RouterLink :to="{ name: 'login', query: { redirect: '/tiempos' } }">Inicia sesión</RouterLink>
+      <RouterLink :to="{ name: 'login', query: { redirect: '/tiempos' } }"
+        >Inicia sesión</RouterLink
+      >
       o
       <RouterLink :to="{ name: 'registro' }">crea una cuenta</RouterLink>
       para guardar tus tiempos.

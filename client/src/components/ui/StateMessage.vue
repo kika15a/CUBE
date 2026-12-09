@@ -4,7 +4,11 @@
  * (Para avisar del resultado de una acción del usuario usa AppAlert.)
  */
 defineProps({
-  variant: { type: String, default: 'info', validator: (v) => ['info', 'loading', 'error'].includes(v) },
+  variant: {
+    type: String,
+    default: 'info',
+    validator: (v) => ['info', 'loading', 'error'].includes(v),
+  },
 });
 const ROLES = { error: 'alert', loading: 'status' };
 </script>

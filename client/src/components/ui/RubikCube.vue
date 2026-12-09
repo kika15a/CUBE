@@ -37,7 +37,13 @@ const cubeStyle = computed(() => ({
 </script>
 
 <template>
-  <div class="cube" :class="{ 'cube--spinning': spinning }" :style="cubeStyle" role="img" :aria-label="label">
+  <div
+    class="cube"
+    :class="{ 'cube--spinning': spinning }"
+    :style="cubeStyle"
+    role="img"
+    :aria-label="label"
+  >
     <div v-for="face in FACE_NAMES" :key="face" class="cube__face" :class="`cube__face--${face}`">
       <span
         v-for="(color, index) in stickersOf(face)"

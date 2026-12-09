@@ -1,0 +1,17 @@
+{
+  "name": "cubecenter",
+  "private": true,
+  "description": "Atajos para ejecutar en la raíz lo mismo que corre el CI (cada carpeta tiene su propio package.json)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "lint": "npm --prefix server run lint && npm --prefix client run lint",
+    "format": "npm --prefix server run format && npm --prefix client run format",
+    "format:check": "npm --prefix server run format:check && npm --prefix client run format:check",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "build": "npm --prefix client run build",
+    "check": "npm run lint && npm run format:check && npm test && npm run build"
+  }
+}

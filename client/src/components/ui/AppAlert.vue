@@ -7,7 +7,11 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 defineProps({
-  variant: { type: String, default: 'error', validator: (v) => ['error', 'success', 'info'].includes(v) },
+  variant: {
+    type: String,
+    default: 'error',
+    validator: (v) => ['error', 'success', 'info'].includes(v),
+  },
   /** Línea destacada opcional sobre el mensaje */
   title: { type: String, default: '' },
   /** Atajo para mensajes de una línea. Sin mensaje ni contenido, no se muestra nada. */
