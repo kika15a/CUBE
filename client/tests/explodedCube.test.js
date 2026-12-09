@@ -7,7 +7,10 @@ describe('cubo desarmado de la página 404', () => {
     const pieces = buildPieces();
     assert.equal(pieces.length, 26);
     assert.equal(new Set(pieces.map((p) => p.id)).size, 26);
-    assert.ok(!pieces.some((p) => p.x === 0 && p.y === 0 && p.z === 0), 'no debe existir el núcleo');
+    assert.ok(
+      !pieces.some((p) => p.x === 0 && p.y === 0 && p.z === 0),
+      'no debe existir el núcleo',
+    );
   });
 
   test('esquinas con 3 caras, aristas con 2, centros con 1', () => {

@@ -17,9 +17,7 @@ const { isOpen, toggle, close } = useMobileMenu();
 const auth = useAuthStore();
 const router = useRouter();
 
-const displayName = computed(
-  () => auth.user?.apodo || auth.user?.nombre?.split(' ')[0] || '',
-);
+const displayName = computed(() => auth.user?.apodo || auth.user?.nombre?.split(' ')[0] || '');
 
 async function handleLogout() {
   await auth.logout();
@@ -30,7 +28,12 @@ async function handleLogout() {
 
 <template>
   <header class="navbar">
-    <RouterLink :to="{ name: 'home' }" class="logo" aria-label="Cube Center — ir al inicio" @click="close">
+    <RouterLink
+      :to="{ name: 'home' }"
+      class="logo"
+      aria-label="Cube Center — ir al inicio"
+      @click="close"
+    >
       <FontAwesomeIcon :icon="faCube" class="logo__icon" />
       <span class="logo__text">CUBE CENTER</span>
     </RouterLink>

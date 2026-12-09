@@ -9,7 +9,13 @@ import { JsonFileStorage } from '../src/repositories/JsonFileStorage.js';
 import { UserRepository } from '../src/repositories/UserRepository.js';
 
 const mk = (over = {}) =>
-  User.create({ nombre: 'Ana', apodo: 'ana_cube', email: 'ana@mail.com', passwordHash: 'h', ...over });
+  User.create({
+    nombre: 'Ana',
+    apodo: 'ana_cube',
+    email: 'ana@mail.com',
+    passwordHash: 'h',
+    ...over,
+  });
 
 async function withRepo(fn) {
   const dir = await mkdtemp(path.join(tmpdir(), 'cc-users-'));
@@ -40,7 +46,9 @@ test('email duplicado: ConflictError con detalle por campo', async () => {
 test('apodo duplicado (sin distinguir mayúsculas): ConflictError', async () => {
   await withRepo(async (repo) => {
     await repo.create(mk());
-    const err = await repo.create(mk({ email: 'otra@mail.com', apodo: 'ANA_CUBE' })).catch((e) => e);
+    const err = await repo
+      .create(mk({ email: 'otra@mail.com', apodo: 'ANA_CUBE' }))
+      .catch((e) => e);
     assert.ok(err instanceof ConflictError);
     assert.ok(err.details.apodo);
   });

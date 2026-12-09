@@ -57,7 +57,13 @@ export class User {
 
   /** Representación segura para enviar al cliente o guardar en sesión. */
   toPublic() {
-    return { id: this.id, nombre: this.nombre, apodo: this.apodo, email: this.email, rol: this.rol };
+    return {
+      id: this.id,
+      nombre: this.nombre,
+      apodo: this.apodo,
+      email: this.email,
+      rol: this.rol,
+    };
   }
 
   toJSON() {

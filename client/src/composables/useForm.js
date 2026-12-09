@@ -41,7 +41,9 @@ export function useForm({ initialValues, validate, onSubmit }) {
       const fieldErrors = getFieldErrors(error);
       Object.assign(errors, fieldErrors);
       formError.value =
-        Object.keys(fieldErrors).length > 0 ? 'Revisa los campos marcados.' : getErrorMessage(error);
+        Object.keys(fieldErrors).length > 0
+          ? 'Revisa los campos marcados.'
+          : getErrorMessage(error);
     } finally {
       isSubmitting.value = false;
     }

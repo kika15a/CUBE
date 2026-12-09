@@ -52,7 +52,11 @@ function burst() {
           opacity: 0,
         },
       ],
-      { duration: 800 + Math.random() * 1000, easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)', fill: 'forwards' },
+      {
+        duration: 800 + Math.random() * 1000,
+        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+        fill: 'forwards',
+      },
     );
     animation.onfinish = () => particle.remove();
     layer.appendChild(particle);
@@ -100,7 +104,12 @@ onBeforeUnmount(() => {
     <div class="exploded-cube" :class="{ 'exploded-cube--out': exploded }" aria-hidden="true">
       <div v-for="piece in pieces" :key="piece.id" class="piece" :style="pieceStyle(piece)">
         <div class="piece__inner">
-          <div v-for="face in piece.faces" :key="face.name" class="face" :class="`face--${face.name}`">
+          <div
+            v-for="face in piece.faces"
+            :key="face.name"
+            class="face"
+            :class="`face--${face.name}`"
+          >
             <span v-for="n in 9" :key="n" class="sticker" :class="`sticker--${face.color}`" />
           </div>
         </div>

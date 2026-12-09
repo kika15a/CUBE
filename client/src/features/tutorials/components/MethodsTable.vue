@@ -17,7 +17,12 @@ defineProps({
       <tbody>
         <template v-for="group in groups" :key="group.cube">
           <tr v-for="(row, index) in group.rows" :key="row.method">
-            <th v-if="index === 0" :rowspan="group.rows.length" scope="rowgroup" class="table__cube">
+            <th
+              v-if="index === 0"
+              :rowspan="group.rows.length"
+              scope="rowgroup"
+              class="table__cube"
+            >
               {{ group.cube }}
             </th>
             <td>{{ row.level }}</td>

@@ -32,7 +32,7 @@ test('2x2 solo usa las caras U, R, F; 3x3 nunca usa movimientos anchos', () => {
 test('es determinista si se inyecta el generador aleatorio', () => {
   const seq = () => {
     let n = 0;
-    return () => ((n = (n * 9301 + 49297) % 233280 + 1) / 233280);
+    return () => (n = ((n * 9301 + 49297) % 233280) + 1) / 233280;
   };
   assert.equal(generateScramble('3x3', seq()), generateScramble('3x3', seq()));
 });

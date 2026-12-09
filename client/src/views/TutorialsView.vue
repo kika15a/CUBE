@@ -20,8 +20,8 @@ import {
   <div class="tutorials">
     <PageHeader title="Tutoriales" size="lg" class="tutorials__header">
       <p>
-        Aprende a resolver el cubo de Rubik con nuestros tutoriales paso a paso para principiantes
-        y avanzados. Cubrimos desde el 2x2 hasta el 4x4.
+        Aprende a resolver el cubo de Rubik con nuestros tutoriales paso a paso para principiantes y
+        avanzados. Cubrimos desde el 2x2 hasta el 4x4.
       </p>
     </PageHeader>
 
@@ -50,7 +50,12 @@ import {
       :icon="METHODS_SECTION.icon"
       :title="METHODS_SECTION.title"
     >
-      <SectionHeading as="h3" size="sm" :icon="METHODS_SECTION.tableIcon" class="tutorials__subheading">
+      <SectionHeading
+        as="h3"
+        size="sm"
+        :icon="METHODS_SECTION.tableIcon"
+        class="tutorials__subheading"
+      >
         {{ METHODS_SECTION.tableTitle }}
       </SectionHeading>
       <MethodsTable :headers="METHODS_SECTION.headers" :groups="METHODS_SECTION.groups" />
@@ -78,7 +83,11 @@ import {
       <section>
         <h4 class="tutorials__tip-title">{{ TIPS_SECTION.resourcesTitle }}</h4>
         <div class="resources">
-          <article v-for="resource in TIPS_SECTION.resources" :key="resource.title" class="resource">
+          <article
+            v-for="resource in TIPS_SECTION.resources"
+            :key="resource.title"
+            class="resource"
+          >
             <h5 class="resource__title">{{ resource.title }}</h5>
             <p>{{ resource.text }}</p>
             <AppButton :href="resource.href" class="resource__link">

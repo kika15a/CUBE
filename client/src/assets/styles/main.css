@@ -29,7 +29,12 @@
 body {
   font-family: var(--font-sans);
   color: var(--color-text);
-  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end), var(--color-bg-start));
+  background: linear-gradient(
+    135deg,
+    var(--color-bg-start),
+    var(--color-bg-end),
+    var(--color-bg-start)
+  );
   min-height: 100vh;
   overflow-x: hidden;
 }

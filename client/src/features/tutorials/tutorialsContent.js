@@ -90,7 +90,11 @@ export const GUIDES = Object.freeze([
           {
             title: '2. Esquinas Blancas',
             algorithms: [
-              { title: 'Algoritmo', moves: "R U R' U'", note: 'Repite hasta encajar todas las esquinas.' },
+              {
+                title: 'Algoritmo',
+                moves: "R U R' U'",
+                note: 'Repite hasta encajar todas las esquinas.',
+              },
             ],
           },
           {
@@ -181,21 +185,33 @@ export const METHODS_SECTION = Object.freeze({
     {
       cube: '2x2',
       rows: [
-        { level: 'Intermedio', method: 'Ortega', keys: "7 OLLs + 7 PBLs (ej: PBL: R2 U2 R2 U2 R2)" },
+        {
+          level: 'Intermedio',
+          method: 'Ortega',
+          keys: '7 OLLs + 7 PBLs (ej: PBL: R2 U2 R2 U2 R2)',
+        },
         { level: 'Avanzado', method: 'CLL/EG', keys: '42 algoritmos para última capa' },
       ],
     },
     {
       cube: '3x3',
       rows: [
-        { level: 'Intermedio', method: 'CFOP', keys: 'F2L intuitivo + 10 OLLs 2-look + 6 PLLs 2-look' },
+        {
+          level: 'Intermedio',
+          method: 'CFOP',
+          keys: 'F2L intuitivo + 10 OLLs 2-look + 6 PLLs 2-look',
+        },
         { level: 'Avanzado', method: 'Roux/ZZ', keys: 'CMLL (42 algos) / EOLine' },
       ],
     },
     {
       cube: '4x4',
       rows: [
-        { level: 'Intermedio', method: 'Yau', keys: 'Centros laterales → 3 aristas → centros restantes' },
+        {
+          level: 'Intermedio',
+          method: 'Yau',
+          keys: 'Centros laterales → 3 aristas → centros restantes',
+        },
         { level: 'Avanzado', method: 'Hoya', keys: '2 centros opuestos → aristas → bloques' },
       ],
     },
@@ -217,7 +233,10 @@ export const TIPS_SECTION = Object.freeze({
   practiceTitle: '3. Práctica',
   practice: [
     { term: 'Principiantes', text: 'Resuelve capa por capa sin tiempos.' },
-    { term: 'Intermedios', text: 'Enfócate en F2L intuitivo (3x3) o emparejamiento de aristas (4x4).' },
+    {
+      term: 'Intermedios',
+      text: 'Enfócate en F2L intuitivo (3x3) o emparejamiento de aristas (4x4).',
+    },
     { term: 'Avanzados', text: 'Aprende 1-2 algoritmos nuevos por sesión.' },
   ],
   resourcesTitle: '4. Recursos Recomendados',

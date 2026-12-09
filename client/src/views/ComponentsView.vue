@@ -52,9 +52,7 @@ function fakeLoad() {
         <AppButton :loading="loading" @click="fakeLoad">
           {{ loading ? 'Cargando…' : 'Probar carga' }}
         </AppButton>
-        <AppButton variant="secondary">
-          <FontAwesomeIcon :icon="faShuffle" /> Con ícono
-        </AppButton>
+        <AppButton variant="secondary"> <FontAwesomeIcon :icon="faShuffle" /> Con ícono </AppButton>
         <AppButton :to="{ name: 'home' }">Enlace interno</AppButton>
       </div>
     </GlassCard>
@@ -80,7 +78,12 @@ function fakeLoad() {
       <SectionHeading size="sm" divider>SegmentedControl</SectionHeading>
       <div class="gallery__row">
         <SegmentedControl v-model="size" :options="sizes" legend="Tamaño de cubo" />
-        <SegmentedControl v-model="size" :options="sizes" legend="Tamaño (deshabilitado)" disabled />
+        <SegmentedControl
+          v-model="size"
+          :options="sizes"
+          legend="Tamaño (deshabilitado)"
+          disabled
+        />
         <span>Seleccionado: {{ size }}</span>
       </div>
     </GlassCard>
@@ -89,7 +92,9 @@ function fakeLoad() {
       <SectionHeading size="sm" divider>AppAlert</SectionHeading>
       <div class="gallery__stack">
         <AppAlert variant="error" message="Correo o contraseña incorrectos." />
-        <AppAlert variant="success" title="Recuerda">Mezcla bien el cubo antes de empezar.</AppAlert>
+        <AppAlert variant="success" title="Recuerda"
+          >Mezcla bien el cubo antes de empezar.</AppAlert
+        >
         <AppAlert variant="info" message="Tus tiempos se guardan por tipo de cubo." />
       </div>
     </GlassCard>

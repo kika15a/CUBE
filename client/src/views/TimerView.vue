@@ -58,7 +58,12 @@ async function clearSolves() {
 <template>
   <div class="timer-view">
     <PageHeader title="Cronómetro para Cubos">
-      <SegmentedControl v-model="cube" :options="cubeOptions" legend="Tipo de cubo" :disabled="busy" />
+      <SegmentedControl
+        v-model="cube"
+        :options="cubeOptions"
+        legend="Tipo de cubo"
+        :disabled="busy"
+      />
     </PageHeader>
 
     <div class="timer-view__layout">

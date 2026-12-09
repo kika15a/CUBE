@@ -11,7 +11,10 @@ export function useSpaceKey(handler) {
   const onKeydown = (event) => {
     if (event.code !== 'Space' || event.repeat) return;
     const target = event.target;
-    if (target instanceof HTMLElement && (target.isContentEditable || INTERACTIVE.has(target.tagName))) {
+    if (
+      target instanceof HTMLElement &&
+      (target.isContentEditable || INTERACTIVE.has(target.tagName))
+    ) {
       return;
     }
     event.preventDefault(); // evita que la página haga scroll

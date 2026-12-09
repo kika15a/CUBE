@@ -38,8 +38,9 @@ export function createApp() {
   const authService = new AuthService({ userRepository, bcryptRounds: env.BCRYPT_ROUNDS });
   const authController = new AuthController(authService);
 
-
-  const solveRepository = new SolveRepository(new JsonFileStorage(path.join(dataDir, 'solves.json')));
+  const solveRepository = new SolveRepository(
+    new JsonFileStorage(path.join(dataDir, 'solves.json')),
+  );
   const solveController = new SolveController(new SolveService({ solveRepository }));
 
   // --- Middlewares globales ---
