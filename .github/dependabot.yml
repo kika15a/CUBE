@@ -17,6 +17,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # eslint-plugin-vue 9 solo admite ESLint hasta la 9: subir solo ESLint rompe `npm ci`.
+      # El salto a ESLint 10 se hace aparte, moviendo juntos eslint, @eslint/js y eslint-plugin-vue.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/js'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
