@@ -1,12 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
 import { ConflictError } from '../src/errors/AppError.js';
 import { User } from '../src/models/User.js';
-import { JsonFileStorage } from '../src/repositories/JsonFileStorage.js';
 import { UserRepository } from '../src/repositories/UserRepository.js';
+import { withTestDb } from './helpers/testDb.js';
 
 const mk = (over = {}) =>
   User.create({
@@ -17,14 +14,7 @@ const mk = (over = {}) =>
     ...over,
   });
 
-async function withRepo(fn) {
-  const dir = await mkdtemp(path.join(tmpdir(), 'cc-users-'));
-  try {
-    await fn(new UserRepository(new JsonFileStorage(path.join(dir, 'u.json'))));
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
-}
+const withRepo = (fn) => withTestDb((pool) => fn(new UserRepository(pool)));
 
 test('crea y busca por email e id', async () => {
   await withRepo(async (repo) => {

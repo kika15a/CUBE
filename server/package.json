@@ -12,6 +12,8 @@
     "start": "node src/server.js",
     "dev": "nodemon --watch src src/server.js",
     "setup:env": "node scripts/generate-env.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:import": "node scripts/import-json.js",
     "test": "node --test",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -27,6 +29,7 @@
     "helmet": "^8.0.0",
     "memorystore": "^1.6.7",
     "morgan": "^1.10.0",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

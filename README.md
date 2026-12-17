@@ -9,13 +9,14 @@ Sitio web para amantes de los cubos Rubik: tutoriales, cronómetro y cuentas de 
 ```
 cubecenter/                      # un solo repositorio
 ├── server/                      # BACKEND (API REST, Express)
-│   ├── data/                    # datos locales (ignorados por Git)
+│   ├── data/                    # JSON antiguos, solo para importar (ignorados por Git)
 │   ├── src/
 │   │   ├── config/              # variables de entorno validadas
 │   │   ├── routes/              # definición de rutas
 │   │   ├── controllers/         # capa HTTP
 │   │   ├── services/            # lógica de negocio
 │   │   ├── repositories/        # acceso a datos
+│   │   ├── db/                  # conexión, migraciones e importador
 │   │   ├── models/              # entidades (POO)
 │   │   ├── middlewares/         # seguridad, validación, errores
 │   │   ├── validators/          # esquemas Zod
@@ -39,6 +40,7 @@ cubecenter/                      # un solo repositorio
 │   │   └── views/               # una por página
 │   └── public/
 ├── .vscode/
+├── docker-compose.yml           # PostgreSQL para desarrollo
 ├── .gitignore
 └── README.md
 ```
@@ -51,7 +53,8 @@ Requiere Node.js >= 22 (hay un `.nvmrc`; Node 18 y 20 ya no tienen soporte). Se 
 # Terminal 1 — Backend (API en http://localhost:3000)
 cd server
 npm install
-npm run setup:env     # crea .env (solo la primera vez)
+npm run setup:env     # crea .env o le agrega lo que falte
+docker compose up -d --wait   # PostgreSQL (puerto 5433)
 npm run dev
 
 # Terminal 2 — Frontend (Vue en http://localhost:5173)
@@ -61,6 +64,16 @@ npm run dev
 ```
 
 > En `server/.env` debe estar `CLIENT_ORIGIN=http://localhost:5173`.
+
+### Base de datos
+
+PostgreSQL corre con Docker Compose; los datos persisten en un volumen. Las migraciones (`server/src/db/migrations/`) se aplican solas al arrancar el servidor, o con `npm run db:migrate`.
+
+Si tienes datos de la versión anterior en `server/data/*.json`, impórtalos con `npm run db:import` (desde `server/`). No borra los JSON y se puede repetir.
+
+`docker compose down` detiene la base y conserva los datos; `docker compose down -v` **los borra**.
+
+Las pruebas del servidor necesitan la base encendida. Cada una usa un esquema temporal, así que no tocan tus datos.
 
 Pruebas (en una tercera terminal o con el servidor detenido):
 
@@ -111,7 +124,7 @@ El `userId` de cada tiempo sale **siempre de la sesión**, nunca del cuerpo de l
 | Principio            | Medidas implementadas                                                                                                                                                                                                                                    |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Confidencialidad** | bcrypt (costo 12), hash privado en la entidad `User` y nunca serializado, cookie `httpOnly`/`secure`/`sameSite`, secretos solo en `.env`, mensajes de login idénticos + hash señuelo (anti-enumeración por tiempos), errores 500 genéricos, helmet + CSP |
-| **Integridad**       | Validación y saneamiento con Zod (`.strict()` contra mass assignment), regeneración de sesión al iniciar (anti session fixation), verificación de `Origin` (CSRF), escritura atómica y serializada del almacenamiento, IDs UUID                          |
+| **Integridad**       | Validación y saneamiento con Zod (`.strict()` contra mass assignment), regeneración de sesión al iniciar (anti session fixation), verificación de `Origin` (CSRF), restricciones y transacciones en PostgreSQL, consultas parametrizadas, IDs UUID                          |
 | **Disponibilidad**   | Rate limiting global y estricto en login/registro, límite de 10 KB al body, apagado ordenado, `/api/health`, sin caché en la API                                                                                                                         |
 
 ## Calidad y CI
@@ -120,7 +133,7 @@ GitHub Actions (`.github/workflows/ci.yml`) corre en cada _push_ a `main` y en c
 
 | Trabajo   | Pasos                                                               |
 | --------- | ------------------------------------------------------------------- |
-| Servidor  | `npm ci` → lint → `format:check` → tests                            |
+| Servidor  | `npm ci` → lint → `format:check` → tests (con PostgreSQL)           |
 | Cliente   | `npm ci` → lint → `format:check` → tests → `build`                  |
 | Auditoría | `npm audit` de dependencias de producción (informativo, no bloquea) |
 
@@ -152,7 +165,7 @@ npm run format        # si format:check falla: arregla el formato automáticamen
    - ✅ 2.5 Librería de componentes (`components/ui/` + galería `/componentes`), tokens de diseño y retiro de `client/legacy`
 3. **Fase 3** — Backend completo e infraestructura.
    - ✅ 3.0 CI con GitHub Actions, Dependabot, lockfiles, scripts de verificación en la raíz, Node >= 22 y Zod 4
-   - 3.1 Base de datos real (los repositorios ya están aislados: los servicios no cambian)
+   - ✅ 3.1 Base de datos PostgreSQL con migraciones e importador de los JSON
    - 3.2 Sesiones persistentes y pruebas de integración HTTP
    - 3.3 Docker / Docker Compose
    - 3.4 Despliegue
