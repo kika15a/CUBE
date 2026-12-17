@@ -22,6 +22,20 @@ jobs:
       fail-fast: false
       matrix:
         node: [22, 24]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cubecenter
+          POSTGRES_PASSWORD: cubecenter
+          POSTGRES_DB: cubecenter
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U cubecenter"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: server

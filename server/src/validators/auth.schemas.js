@@ -18,7 +18,9 @@ export const registerSchema = z
       .string({ error: 'El nombre es obligatorio' })
       .trim()
       .min(2, 'El nombre debe tener al menos 2 caracteres')
-      .max(60, 'El nombre es demasiado largo'),
+      .max(60, 'El nombre es demasiado largo')
+      // PostgreSQL no admite el carácter nulo en texto: sin esto daría un error 500.
+      .refine((v) => !v.includes('\0'), 'El nombre contiene caracteres no válidos'),
     apodo: z
       .string({ error: 'El apodo es obligatorio' })
       .trim()

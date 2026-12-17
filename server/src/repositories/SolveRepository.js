@@ -1,8 +1,11 @@
+import { withTransaction } from '../db/pool.js';
 import { AppError } from '../errors/AppError.js';
 import { Solve } from '../models/Solve.js';
 
 /** Tope por usuario: protege el almacenamiento y la Disponibilidad. */
 export const MAX_SOLVES_PER_USER = 2000;
+
+const toSolve = (row) => Solve.fromRecord({ ...row, createdAt: row.createdAt.toISOString() });
 
 /**
  * Acceso a datos de resoluciones.
@@ -10,55 +13,66 @@ export const MAX_SOLVES_PER_USER = 2000;
  * de modo que un usuario jamás puede leer ni borrar tiempos de otro.
  */
 export class SolveRepository {
-  #storage;
+  #db;
 
-  /** @param {import('./JsonFileStorage.js').JsonFileStorage} storage */
-  constructor(storage) {
-    this.#storage = storage;
+  /** @param {import('pg').Pool} pool */
+  constructor(pool) {
+    this.#db = pool;
   }
 
   /** Más recientes primero. @param {string} [cube] filtra por tipo de cubo */
   async listByUser(userId, cube) {
-    const records = await this.#storage.readAll();
-    return records
-      .filter((r) => r.userId === userId && (!cube || r.cube === cube))
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .map((r) => Solve.fromRecord(r));
+    const { rows } = await this.#db.query(
+      `SELECT id, user_id AS "userId", cube, ms, scramble, created_at AS "createdAt"
+       FROM solves
+       WHERE user_id = $1 AND ($2::text IS NULL OR cube = $2)
+       ORDER BY created_at DESC`,
+      [userId, cube ?? null],
+    );
+    return rows.map(toSolve);
   }
 
   /** @throws {AppError} 422 si el usuario alcanzó su tope */
   async create(solve) {
-    await this.#storage.transaction((records) => {
-      const owned = records.filter((r) => r.userId === solve.userId).length;
-      if (owned >= MAX_SOLVES_PER_USER) {
+    await withTransaction(this.#db, async (client) => {
+      // Bloquea la fila del usuario: sus guardados simultáneos hacen fila y
+      // ninguno puede saltarse el tope contando a la vez que otro.
+      await client.query('SELECT 1 FROM users WHERE id = $1 FOR NO KEY UPDATE', [solve.userId]);
+      const { rows } = await client.query(
+        'SELECT count(*)::int AS owned FROM solves WHERE user_id = $1',
+        [solve.userId],
+      );
+      if (rows[0].owned >= MAX_SOLVES_PER_USER) {
         throw new AppError(
           `Alcanzaste el máximo de ${MAX_SOLVES_PER_USER} tiempos. Borra algunos para seguir guardando.`,
           422,
           'SOLVE_LIMIT_REACHED',
         );
       }
-      records.push(solve.toRecord());
+      await client.query(
+        `INSERT INTO solves (id, user_id, cube, ms, scramble, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6)`,
+        [solve.id, solve.userId, solve.cube, solve.ms, solve.scramble, solve.createdAt],
+      );
     });
     return solve;
   }
 
   /** @returns {Promise<boolean>} true si existía y era del usuario */
   async deleteOne(userId, id) {
-    return this.#storage.transaction((records) => {
-      const index = records.findIndex((r) => r.id === id && r.userId === userId);
-      if (index === -1) return false;
-      records.splice(index, 1);
-      return true;
-    });
+    const { rowCount } = await this.#db.query('DELETE FROM solves WHERE id = $1 AND user_id = $2', [
+      id,
+      userId,
+    ]);
+    return rowCount > 0;
   }
 
   /** Borra todos los tiempos del usuario (opcionalmente de un tipo de cubo). Devuelve cuántos. */
   async deleteAllByUser(userId, cube) {
-    return this.#storage.transaction((records) => {
-      const keep = records.filter((r) => !(r.userId === userId && (!cube || r.cube === cube)));
-      const removed = records.length - keep.length;
-      records.splice(0, records.length, ...keep);
-      return removed;
-    });
+    const { rowCount } = await this.#db.query(
+      'DELETE FROM solves WHERE user_id = $1 AND ($2::text IS NULL OR cube = $2)',
+      [userId, cube ?? null],
+    );
+    return rowCount;
   }
 }

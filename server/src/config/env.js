@@ -12,6 +12,9 @@ const schema = z.object({
   SESSION_SECRET: z
     .string({ error: 'SESSION_SECRET es obligatorio' })
     .min(32, 'SESSION_SECRET debe tener al menos 32 caracteres (ejecuta: npm run setup:env)'),
+  DATABASE_URL: z
+    .string({ error: 'DATABASE_URL es obligatorio (ejecuta: npm run setup:env)' })
+    .regex(/^postgres(ql)?:\/\//, 'DATABASE_URL debe empezar con postgres://'),
   CLIENT_ORIGIN: z.string().url().default('http://localhost:3000'),
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
   TRUST_PROXY: booleanFlag,
