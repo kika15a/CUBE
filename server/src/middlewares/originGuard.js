@@ -11,7 +11,7 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 export const originGuard = (req, _res, next) => {
   if (SAFE_METHODS.has(req.method)) return next();
   const origin = req.get('origin');
-  if (origin && origin !== env.CLIENT_ORIGIN) {
+  if (origin && !env.CLIENT_ORIGIN.includes(origin)) {
     return next(new ForbiddenError('Origen no permitido'));
   }
   next();

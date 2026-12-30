@@ -12,6 +12,7 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true, // si el puerto está ocupado falla, así CLIENT_ORIGIN siempre coincide
+    allowedHosts: ['.app.github.dev'], // URLs de GitHub Codespaces
     proxy: {
       // El navegador llama a /api en 5173 y Vite lo reenvía al backend (3000).
       // Para el navegador todo es el mismo origen: sin CORS y las cookies funcionan.
