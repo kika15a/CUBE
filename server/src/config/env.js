@@ -15,7 +15,12 @@ const schema = z.object({
   DATABASE_URL: z
     .string({ error: 'DATABASE_URL es obligatorio (ejecuta: npm run setup:env)' })
     .regex(/^postgres(ql)?:\/\//, 'DATABASE_URL debe empezar con postgres://'),
-  CLIENT_ORIGIN: z.string().url().default('http://localhost:3000'),
+  // Uno o varios orígenes separados por comas
+  CLIENT_ORIGIN: z
+    .string()
+    .default('http://localhost:3000')
+    .transform((v) => v.split(',').map((origin) => origin.trim()))
+    .pipe(z.array(z.string().url())),
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
   TRUST_PROXY: booleanFlag,
 });
