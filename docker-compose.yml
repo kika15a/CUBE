@@ -15,5 +15,18 @@ services:
       timeout: 5s
       retries: 10
 
+  app:
+    profiles: ['app'] # solo arranca si se pide; en desarrollo basta con db
+    build: .
+    env_file: server/.env
+    environment:
+      NODE_ENV: development # la imagen usa production, que exige HTTPS para la cookie
+      DATABASE_URL: postgres://cubecenter:cubecenter@db:5432/cubecenter # "db" es el nombre del servicio
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
