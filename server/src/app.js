@@ -1,9 +1,8 @@
 import express from 'express';
 import morgan from 'morgan';
-import session from 'express-session';
-import createMemoryStore from 'memorystore';
 
 import { env } from './config/env.js';
+import { createSessionMiddleware, createSessionStore } from './config/session.js';
 import { AuthController } from './controllers/AuthController.js';
 import { SolveController } from './controllers/SolveController.js';
 import { errorHandler } from './middlewares/errorHandler.js';
@@ -16,8 +15,6 @@ import { createApiRouter } from './routes/index.js';
 import { createSpaRouter } from './routes/spa.routes.js';
 import { AuthService } from './services/AuthService.js';
 import { SolveService } from './services/SolveService.js';
-
-const MemoryStore = createMemoryStore(session);
 
 /**
  * Fábrica de la aplicación (composition root): aquí se "cablean" las dependencias.
@@ -44,22 +41,9 @@ export function createApp({ pool }) {
   app.use(express.json({ limit: '10kb' })); // Disponibilidad: evita cuerpos gigantes
   app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
-  app.use(
-    session({
-      name: 'cc.sid',
-      secret: env.SESSION_SECRET,
-      resave: false,
-      saveUninitialized: false, // no crea sesión hasta que haya login
-      rolling: true,
-      store: new MemoryStore({ checkPeriod: 24 * 60 * 60 * 1000 }),
-      cookie: {
-        httpOnly: true, // JS del navegador no puede leer la cookie (mitiga XSS)
-        secure: env.isProduction, // solo HTTPS en producción
-        sameSite: 'lax', // mitiga CSRF
-        maxAge: 2 * 60 * 60 * 1000, // 2 horas de inactividad
-      },
-    }),
-  );
+  const sessionStore = createSessionStore(pool);
+  app.locals.sessionStore = sessionStore;
+  app.use(createSessionMiddleware(sessionStore));
 
   // --- API ---
   app.use('/api', noStore, originGuard, createApiRouter({ authController, solveController }));
