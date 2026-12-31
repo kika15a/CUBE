@@ -166,7 +166,7 @@ npm run format        # si format:check falla: arregla el formato automáticamen
 3. **Fase 3** — Backend completo e infraestructura.
    - ✅ 3.0 CI con GitHub Actions, Dependabot, lockfiles, scripts de verificación en la raíz, Node >= 22 y Zod 4
    - ✅ 3.1 Base de datos PostgreSQL con migraciones e importador de los JSON
-   - 3.2 Sesiones persistentes y pruebas de integración HTTP
+   - ✅ 3.2 Sesiones persistentes y pruebas de integración HTTP
    - 3.3 Docker / Docker Compose
    - 3.4 Despliegue
 4. **Fase 4** — Pulido del front-end: accesibilidad en detalle, pruebas de componentes (Vitest), quitar `unsafe-inline` de la CSP, paginación y récords personales.
