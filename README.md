@@ -2,6 +2,8 @@
 
 Sitio web para amantes de los cubos Rubik: tutoriales, cronómetro y cuentas de usuario.
 
+**Demo:** https://cubecenter-nrk5.onrender.com (puede tardar un minuto en despertar)
+
 > **Estado:** Fases 1 y 2 completadas (incluye 2.5: librería de componentes y retiro de `legacy`). Ver [Roadmap](#roadmap).
 
 ## Estructura
