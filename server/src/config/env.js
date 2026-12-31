@@ -18,7 +18,8 @@ const schema = z.object({
   // Uno o varios orígenes separados por comas
   CLIENT_ORIGIN: z
     .string()
-    .default('http://localhost:3000')
+    // Render define RENDER_EXTERNAL_URL con la URL pública del servicio
+    .default(process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:3000')
     .transform((v) => v.split(',').map((origin) => origin.trim()))
     .pipe(z.array(z.string().url())),
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),

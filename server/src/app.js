@@ -37,7 +37,6 @@ export function createApp({ pool }) {
   // --- Middlewares globales ---
   app.use(securityHeaders);
   if (!env.isTest) app.use(morgan(env.isProduction ? 'combined' : 'dev'));
-  app.use(globalLimiter);
   app.use(express.json({ limit: '10kb' })); // Disponibilidad: evita cuerpos gigantes
   app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
@@ -46,7 +45,13 @@ export function createApp({ pool }) {
   app.use(createSessionMiddleware(sessionStore));
 
   // --- API ---
-  app.use('/api', noStore, originGuard, createApiRouter({ authController, solveController }));
+  app.use(
+    '/api',
+    globalLimiter,
+    noStore,
+    originGuard,
+    createApiRouter({ authController, solveController }),
+  );
 
   // --- Frontend (build de Vite). Sin build, no hace nada: en desarrollo sirve Vite ---
   app.use(createSpaRouter());
