@@ -1,0 +1,8 @@
+# Nada de esto debe entrar en la imagen (sobre todo los secretos)
+.git
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+server/data
+parches
